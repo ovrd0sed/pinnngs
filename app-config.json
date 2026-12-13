@@ -1,0 +1,5 @@
+{
+  "_help": "serverInfo.repo is your GitHub repo (owner/name). The app reads server.json from it to find your server. apiUrl is a fallback fixed address.",
+  "serverInfo": { "repo": "CHANGE_ME/ovrdose-pinger", "branch": "main" },
+  "apiUrl": ""
+}

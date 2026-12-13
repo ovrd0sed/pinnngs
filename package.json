@@ -1,0 +1,71 @@
+{
+  "name": "ovrdose-pinger",
+  "productName": "OVRDOSE Pinger",
+  "version": "2.0.0",
+  "description": "OVRDOSE Pinger - live IP and server monitor",
+  "author": "OVRDOSE",
+  "license": "UNLICENSED",
+  "main": "src/main/main.js",
+  "private": true,
+  "dependencies": {
+    "electron-log": "^5.4.4",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "homepage": "https://github.com/CHANGE_ME/ovrdose-pinger",
+  "scripts": {
+    "start": "electron .",
+    "configure": "node scripts/configure.js",
+    "dist": "electron-builder --win --x64 --publish never",
+    "release": "electron-builder --win --x64 --publish always"
+  },
+  "build": {
+    "appId": "com.ovrdose.pinger",
+    "productName": "OVRDOSE Pinger",
+    "copyright": "OVRDOSE",
+    "directories": {
+      "output": "dist",
+      "buildResources": "src/assets"
+    },
+    "files": [
+      "src/**/*",
+      "app-config.json",
+      "changelog.json",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/assets/icon.ico",
+      "artifactName": "OVRDOSE-Pinger-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OVRDOSE Pinger",
+      "installerIcon": "src/assets/icon.ico",
+      "uninstallerIcon": "src/assets/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "CHANGE_ME",
+        "repo": "ovrdose-pinger",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
